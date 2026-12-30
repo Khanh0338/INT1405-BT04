@@ -1,0 +1,28 @@
+[P5] sẵn sàng, leader = P5
+[P4] sẵn sàng, leader = P5
+[P3] sẵn sàng, leader = P5
+[P2] sẵn sàng, leader = P5
+[P1] sẵn sàng, leader = P5
+
+[SYSTEM] Active Leader P5 terminated.
+[P2] Timeout detected (P5)! Initiating Election...
+[P2] Send ELECTION -> P3, P4, P5
+[P3] Recv ELECTION from P2 -> Reply OK
+[P3] Send ELECTION -> P4, P5
+[P4] Recv ELECTION from P3 -> Reply OK
+[P4] Send ELECTION -> P5
+[P4] Recv ELECTION from P2 -> Reply OK
+[P4] Timeout, không ai cao hơn trả lời -> NEW LEADER!
+[P1] Recv COORDINATOR: leader mới là P4
+[P2] Recv COORDINATOR: leader mới là P4
+[P3] Recv COORDINATOR: leader mới là P4
+[P4] Broadcast COORDINATOR victory -> P1, P2, P3
+[SYSTEM] P4 làm leader sau 0.01 giây
+
+[SYSTEM] P5 khởi động lại -> giành lại quyền (tính chất 'bully').
+[P5] sẵn sàng, leader = P5
+[P1] Recv COORDINATOR: leader mới là P5
+[P2] Recv COORDINATOR: leader mới là P5
+[P3] Recv COORDINATOR: leader mới là P5
+[P5] Broadcast COORDINATOR victory -> P1, P2, P3, P4
+[P4] Recv COORDINATOR: leader mới là P5
